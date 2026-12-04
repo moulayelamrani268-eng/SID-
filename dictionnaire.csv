@@ -1,0 +1,31 @@
+theme,champ,ecran,definition,controle,pages
+Apprenant et parcours,"Apprenant, Civ.",Écran Contrats,"Nom, prénom et civilité de l'apprenant",Ajouter le code apprenant : un nom n'est pas unique. Pseudonymiser dans les rapports,"Fiche contrat, Effectifs"
+Apprenant et parcours,Groupe,"Écran Contrats, tableaux de bord","Classe ou promotion, ex. 2-3 BAC PRO MV OPT B",Chaque groupe rattaché à une formation et à un site,"Contrats, Effectifs et heures"
+Apprenant et parcours,Formation,"Écran Contrats, tableaux de bord (933)",Diplôme préparé,"Niveau déduit (CAP, BAC PRO, BTS, BP, CS) ; correspondance avec le code analytique ELAP",Toutes les pages
+Apprenant et parcours,Site,Tableaux de bord (208),Établissement de formation,Base de la sécurité par site,Effectifs et heures
+Apprenant et parcours,Secteur d'activité,Tableaux de bord (53),Secteur de la formation,Regroupement des analyses,Effectifs et heures
+Contrat,"Déb. contrat, Fin contrat",Écran Contrats,Période du contrat d'apprentissage,Fin postérieure au début ; contrats en cours à une date,"Contrats, Fiche contrat"
+Contrat,Résil. contrat,Écran Contrats,Date de rupture du contrat,"Si renseignée, total contrat et échéancier doivent être recalculés","Contrats, Échéances"
+Contrat,Couleur de ligne,Écran Contrats,Rouge : contrat rompu ou montant recalculé,Sert d'alerte visuelle,Financement OPCO
+Contrat,Avec ou sans contrat à la date,Tableau de bord Effectif en date du,Inscrits avec ou sans contrat signé,Suivre les inscrits sans contrat,Effectifs et heures
+Entreprise et branche,Entreprise,Écran Contrats,Employeur de l'apprenti,Obligatoire ; SIRET pour relier aux tiers ELAP,"Fiche contrat, ELAP"
+Entreprise et branche,Convention collective,Écran Contrats,Code IDCC de la branche,Détermine l'OPCO et le NPEC,Contrats et ruptures
+Entreprise et branche,Partenaire financeur,Écran Contrats,OPCO qui finance le contrat,Obligatoire pour facturer,Financement OPCO
+Montants,NPEC contrat,Écran Contrats,Niveau de prise en charge annuel fixé par la branche,Total contrat proche du NPEC proratisé à la durée,"Financement OPCO, Fiche contrat"
+Montants,Total contrat,Écran Contrats,"Montant total pris en charge, proratisé en cas de rupture",Comparé au total échéancé et au facturé,Financement OPCO
+Montants,Total éch.,Écran Contrats,Somme des échéances prévues,Doit égaler le total contrat,"Financement OPCO, Échéances"
+Montants,Total facturé,Écran Contrats,Montant déjà facturé à l'OPCO,Ne doit pas dépasser le total contrat,Financement OPCO
+Montants,% Facturé,Écran Contrats,Facturé rapporté à l'échéancé,100 % attendu en fin de contrat,Échéances
+Montants,Reste à charge (RAC),Extraire RAC,Montant restant à la charge de l'entreprise,Suivi de facturation entreprise,Financement OPCO
+Montants,Participation obligatoire,Extraire participation obligatoire,Montant dû par l'employeur,Suivi de facturation entreprise,Financement OPCO
+Échéancier,Nb éch. fac.,Écran Contrats,"Échéances facturées sur le total, ex. 4 sur 7",Avancement de la facturation,Échéances
+Échéancier,Dernière échéance facturée,Écran Contrats,Période et montant de la dernière facture,Cohérence avec la date du jour,Fiche contrat
+Échéancier,Prochaine échéance,Écran Contrats,Période et montant à facturer ensuite,Date passée et non facturée : retard,Échéances
+Échéancier,Certificat de réalisation de solde,"Filtre Financier, onglet Bureautique",Dossiers dont toutes les échéances sont facturées,À générer puis télétransmettre à l'OPCO,Échéances
+Tableaux de bord,Effectif en date du,Tableau de bord,"Inscrits à une date, comparaison N-1 et N-2",Photo mensuelle figée,Effectifs et heures
+Tableaux de bord,Heures apprenants,Tableau de bord,"Heures prévues, réalisées et absences",Taux de présence,Effectifs et heures
+Tableaux de bord,Heures formateurs,Tableau de bord,Heures par formateur et statut,Comparées aux vacations payées dans ELAP,"Effectifs et heures, ELAP"
+Tableaux de bord,Heures groupes FL et planning,Tableau de bord,Heures planifiées par groupe,Planifié contre réalisé,Effectifs et heures
+Tableaux de bord,Heures réalisées personnel,Tableau de bord,Activité du personnel,Charge RH,Effectifs et heures
+Tableaux de bord,Qualité,Tableau de bord,Enquêtes de satisfaction et réclamations,Phase 2,—
+Tableaux de bord,Recrutement,Tableau de bord,Premiers contacts et candidatures,Phase 2,—
