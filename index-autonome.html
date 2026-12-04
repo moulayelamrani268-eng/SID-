@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SID YPAREO – ELAP</title>
+<style>
+:root{
+  --fg:#ECEBE7;--muted:#A3A29C;--bg:#1A1918;--panel:#242321;--panel2:#2C2B28;--line:#3A3935;
+  --c1:#3B8EEA;--c2:#9887EF;--muted-chart:#77756F;--grid:#302F2C;
+  --ok:#4CC38A;--warn:#E5A84B;--bad:#F07167;--radius:10px;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--fg);font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+.sd{max-width:1240px;margin:0 auto;padding:36px 28px 72px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:36px;margin:0 0 10px;letter-spacing:-0.01em}
+.lede{color:var(--muted);margin:0 0 6px;max-width:72ch;font-size:16px}
+.lede b{color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
+.maj{font-size:13px;color:var(--muted);margin:0 0 28px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.tab{font:inherit;font-size:14px;padding:8px 14px;border-radius:var(--radius);border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.tab:hover{background:var(--panel);color:var(--fg)}
+.tab.on{background:var(--panel2);color:var(--fg);border-color:#5C5B56}
+.tab:focus-visible,select:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+h2{font-size:19px;font-weight:600;margin:36px 0 8px}
+section > h2:first-child,.head:first-child h2{margin-top:0}
+.sub{font-size:13px;color:var(--muted);margin:0 0 16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:28px}
+.kpis.espace{margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.card .l{font-size:13px;color:var(--muted);margin:0}
+.card .v{font-family:Georgia,"Times New Roman",serif;font-size:30px;margin:6px 0 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.card .v.petit{font-size:24px;white-space:normal}
+.card .s{font-size:13px;color:var(--muted);margin:4px 0 0}
+.chart{position:relative;min-height:240px;width:100%}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{font-size:12px;fill:var(--muted);font-family:inherit}
+.chart rect{cursor:pointer;transition:opacity .15s}
+.chart rect:hover{opacity:.8}
+.tip{position:fixed;pointer-events:none;background:var(--panel2);color:var(--fg);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.45);border-radius:8px;padding:6px 10px;font-size:13px;white-space:nowrap;z-index:10}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:8px}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+.sw.outline{border:1.5px solid var(--muted-chart)}.sw.c1{background:var(--c1)}.sw.c2{background:var(--c2)}
+.tw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:var(--panel2)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12.5px;white-space:nowrap;border:1px solid currentColor}
+.bad{color:var(--bad)}.warn{color:var(--warn)}.ok{color:var(--ok)}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:28px}
+.note{font-size:13px;padding:10px 14px;border-radius:var(--radius);border:1px dashed var(--warn);color:var(--warn);margin:0 0 18px;background:rgba(229,168,75,.06)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;min-width:60px}
+.bar.large{margin-bottom:24px}
+.bar i{display:block;height:100%;background:var(--c1)}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 32px;margin:0}
+dl div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}
+dt{color:var(--muted)}
+dd{margin:0;text-align:right}
+ul#fiche-pts{padding-left:20px}ul#fiche-pts li{margin:6px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.head h2{margin-bottom:8px}
+select{font:inherit;font-size:14px;padding:8px 12px;border-radius:var(--radius);border:1px solid var(--line);background:var(--panel);color:var(--fg);margin-bottom:8px;cursor:pointer}
+details{margin-top:36px;font-size:13px;color:var(--muted)}
+summary{cursor:pointer}
+details p{margin:6px 0}
+@media print{
+  html,body{background:#fff}
+  .tabs,select{display:none}
+  section[hidden]{display:block!important}
+  section + section{break-before:page}
+}
+</style>
+</head>
+<body>
+<main class="sd">
+<header>
+<h1>SID YPAREO – ELAP</h1>
+<p class="lede">Sur l'ensemble des contrats YPAREO, <b data-kv="global.taux_facture" data-fmt="pct"></b> de l'échéancé est facturé et il reste <b data-kv="global.reste" data-fmt="meur"></b> à facturer. Sur les contrats visibles, <b data-kv="nbAnomalies" data-fmt="int"></b> anomalies sont à traiter.</p>
+<p class="maj">Données mises à jour le <span id="date-maj"></span></p>
+</header>
+
+<nav class="tabs" aria-label="Pages du SID">
+<button class="tab on" data-tab="financement">Financement OPCO</button>
+<button class="tab" data-tab="contrats">Contrats et ruptures</button>
+<button class="tab" data-tab="fiche">Fiche contrat</button>
+<button class="tab" data-tab="echeances">Échéances et certificats</button>
+<button class="tab" data-tab="heures">Effectifs et heures</button>
+<button class="tab" data-tab="elap">ELAP dépenses</button>
+<button class="tab" data-tab="dictionnaire">Dictionnaire YPAREO</button>
+</nav>
+
+<section id="financement">
+<h2>Financement OPCO, tous contrats</h2>
+<p class="sub">Totaux de l'écran Contrats de YPAREO.</p>
+<div class="kpis">
+<div class="card"><p class="l">Total contrats</p><p class="v" data-kv="totaux.total_contrat" data-fmt="meur"></p></div>
+<div class="card"><p class="l">Total échéancé</p><p class="v" data-kv="totaux.total_echeances" data-fmt="meur"></p><p class="s">Écart avec les contrats : <span data-kv="global.ecart" data-fmt="keur"></span></p></div>
+<div class="card"><p class="l">Facturé</p><p class="v" data-kv="totaux.total_facture" data-fmt="meur"></p><p class="s"><span data-kv="global.taux_facture" data-fmt="pct"></span> de l'échéancé</p></div>
+<div class="card"><p class="l">Reste à facturer</p><p class="v" data-kv="global.reste" data-fmt="meur"></p></div>
+</div>
+<h2>Échéancé et facturé par financeur</h2>
+<p class="sub">Contrats visibles sur la capture.</p>
+<div class="leg"><span><i class="sw outline"></i>Échéancé</span><span><i class="sw c1"></i>Facturé</span></div>
+<div class="chart" id="g-opco"></div>
+<div class="head"><h2>Anomalies détectées</h2><select id="sel-anom" aria-label="Financeur"><option value="">Tous les financeurs</option></select></div>
+<p class="sub">Contrôles automatiques : contrat incomplet, trop facturé, échéancier différent du contrat, échéance en retard.</p>
+<div class="tw"><table><thead><tr><th>Entreprise</th><th>Financeur</th><th>Anomalie</th><th class="num">Montant</th></tr></thead><tbody id="t-anom"></tbody></table></div>
+</section>
+
+<section id="contrats" hidden>
+<h2>Contrats et ruptures</h2>
+<p class="sub">Contrats visibles sur la capture.</p>
+<div class="kpis">
+<div class="card"><p class="l">Contrats</p><p class="v" data-kv="kc.contrats" data-fmt="int"></p></div>
+<div class="card"><p class="l">En cours aujourd'hui</p><p class="v" data-kv="kc.en_cours" data-fmt="int"></p></div>
+<div class="card"><p class="l">Rompus</p><p class="v" data-kv="kc.rompus" data-fmt="int"></p><p class="s"><span data-kv="kc.taux_rupture" data-fmt="pct"></span> des contrats</p></div>
+<div class="card"><p class="l">Ruptures en moins de 3 mois</p><p class="v" data-kv="kc.ruptures_precoces" data-fmt="int"></p></div>
+<div class="card"><p class="l">NPEC moyen</p><p class="v" data-kv="kc.npec_moyen" data-fmt="eur0"></p></div>
+</div>
+<div class="row2">
+<div><h2>Contrats et ruptures par niveau</h2>
+<div class="leg"><span><i class="sw outline"></i>Contrats</span><span><i class="sw c1"></i>Dont rompus</span></div>
+<div class="chart" id="g-niveau"></div></div>
+<div><h2>Contrats par convention collective</h2>
+<div class="tw"><table><thead><tr><th>IDCC</th><th class="num">Contrats</th><th>Part</th></tr></thead><tbody id="t-idcc"></tbody></table></div></div>
+</div>
+<h2>Détail des ruptures</h2>
+<p class="sub">Durée entre le début du contrat et la rupture.</p>
+<div class="tw"><table><thead><tr><th>Entreprise</th><th>Formation</th><th>Début</th><th>Rupture</th><th class="num">Durée (mois)</th></tr></thead><tbody id="t-ruptures"></tbody></table></div>
+</section>
+
+<section id="fiche" hidden>
+<div class="head"><h2>Fiche contrat</h2><select id="sel-fiche" aria-label="Contrat"></select></div>
+<p class="sub">Toutes les informations YPAREO d'un contrat, sans ouvrir YPAREO.</p>
+<div class="card">
+<p class="l" data-f="statut"></p>
+<p class="v petit" data-f="entreprise"></p>
+<p class="s" data-f="formation"></p>
+</div>
+<div class="kpis espace">
+<div class="card"><p class="l">Total contrat</p><p class="v" data-f="total_contrat"></p></div>
+<div class="card"><p class="l">Échéancé</p><p class="v" data-f="total_echeances"></p></div>
+<div class="card"><p class="l">Facturé</p><p class="v" data-f="total_facture"></p></div>
+<div class="card"><p class="l">Échéances facturées</p><p class="v" data-f="echeances"></p></div>
+</div>
+<div class="bar large"><i id="fiche-bar"></i></div>
+<dl>
+<div><dt>Groupe</dt><dd data-f="groupe"></dd></div>
+<div><dt>Niveau</dt><dd data-f="niveau"></dd></div>
+<div><dt>Début de contrat</dt><dd data-f="debut"></dd></div>
+<div><dt>Fin de contrat</dt><dd data-f="fin"></dd></div>
+<div><dt>Résiliation</dt><dd data-f="rupture"></dd></div>
+<div><dt>Convention collective (IDCC)</dt><dd data-f="idcc"></dd></div>
+<div><dt>Partenaire financeur</dt><dd data-f="financeur"></dd></div>
+<div><dt>NPEC contrat</dt><dd data-f="npec"></dd></div>
+<div><dt>Dernière échéance facturée</dt><dd data-f="derniere_echeance"></dd></div>
+<div><dt>Prochaine échéance</dt><dd data-f="prochaine"></dd></div>
+<div><dt>Écart échéancé – contrat</dt><dd data-f="ecart"></dd></div>
+<div><dt>Reste à facturer</dt><dd data-f="reste"></dd></div>
+</dl>
+<h2>Points d'attention</h2>
+<ul id="fiche-pts"></ul>
+</section>
+
+<section id="echeances" hidden>
+<h2>Échéances et certificats</h2>
+<p class="sub">Contrats visibles sur la capture.</p>
+<div class="kpis">
+<div class="card"><p class="l">Échéances facturées</p><p class="v" data-kv="kc.pct_echeances" data-fmt="pct"></p><p class="s"><span data-kv="kc.ech_fact" data-fmt="int"></span> sur <span data-kv="kc.ech_total" data-fmt="int"></span></p></div>
+<div class="card"><p class="l">Échéances à venir</p><p class="v" data-kv="kc.a_venir_n" data-fmt="int"></p><p class="s" data-kv="kc.a_venir_mt" data-fmt="eur"></p></div>
+<div class="card"><p class="l">En retard de facturation</p><p class="v" data-kv="kc.retard_n" data-fmt="int"></p><p class="s" data-kv="kc.retard_mt" data-fmt="eur"></p></div>
+<div class="card"><p class="l">Certificats de solde éligibles</p><p class="v" data-kv="kc.certificats" data-fmt="int"></p></div>
+</div>
+<div class="row2">
+<div><h2>Contrats par taux de facturation</h2><div class="chart" id="g-tranches"></div></div>
+<div><h2>Prochaines échéances à facturer</h2>
+<div class="tw"><table><thead><tr><th>Entreprise</th><th>Échéance</th><th class="num">Montant</th><th>Statut</th></tr></thead><tbody id="t-prochaines"></tbody></table></div></div>
+</div>
+<h2>Certificats de réalisation de solde à générer ou télétransmettre</h2>
+<p class="sub">Toutes les échéances facturées et contrat terminé ou rompu. À confirmer dans YPAREO, Filtre Financier.</p>
+<div class="tw"><table><thead><tr><th>Entreprise</th><th>Financeur</th><th class="num">Facturé</th></tr></thead><tbody id="t-certifs"></tbody></table></div>
+</section>
+
+<section id="heures" hidden>
+<h2>Effectifs et heures</h2>
+<p class="note">Données d'exemple, inventées pour montrer la page. À remplacer par les extractions Effectif en date du, Heures apprenants et Heures formateurs (fichiers data/sample_*.csv).</p>
+<div class="kpis">
+<div class="card"><p class="l">Heures de vacation planifiées</p><p class="v" data-kv="hk.planifiees" data-fmt="h"></p></div>
+<div class="card"><p class="l">Réalisées (émargement)</p><p class="v" data-kv="hk.realisees" data-fmt="h"></p><p class="s"><span data-kv="hk.taux_realise" data-fmt="pct"></span> du planifié</p></div>
+<div class="card"><p class="l">Payées (ELAP)</p><p class="v" data-kv="hk.payees" data-fmt="h"></p><p class="s"><span data-kv="hk.non_payees" data-fmt="h"></span> réalisées non payées</p></div>
+<div class="card"><p class="l">Taux de présence, dernier mois</p><p class="v" data-kv="hk.presence" data-fmt="pct1"></p></div>
+</div>
+<div class="row2">
+<div><h2>Taux de présence des apprenants</h2><div class="chart" id="g-presence"></div></div>
+<div><h2>Heures de vacation par niveau</h2>
+<div class="leg"><span><i class="sw outline"></i>Planifiées</span><span><i class="sw c1"></i>Réalisées</span><span><i class="sw c2"></i>Payées</span></div>
+<div class="chart" id="g-vacations"></div></div>
+</div>
+</section>
+
+<section id="elap" hidden>
+<h2>ELAP, demandes de paiement</h2>
+<p class="sub">Module Dépenses, Demande de paiement.</p>
+<div class="kpis">
+<div class="card"><p class="l">Demandes de paiement</p><p class="v" data-kv="ek.total" data-fmt="int"></p></div>
+<div class="card"><p class="l">Payées</p><p class="v" data-kv="ek.payees" data-fmt="int"></p><p class="s"><span data-kv="ek.taux_paye" data-fmt="pct"></span> du total</p></div>
+<div class="card"><p class="l">Encore à traiter</p><p class="v" data-kv="ek.a_traiter" data-fmt="int"></p><p class="s">Sans DP, brouillon, validation, mise au paiement</p></div>
+</div>
+<h2>Circuit de la dépense</h2>
+<div class="tw"><table><thead><tr><th>Statut</th><th class="num">Nombre</th><th>Part</th></tr></thead><tbody id="t-dp"></tbody></table></div>
+<h2>Rapprochement YPAREO et ELAP</h2>
+<p class="note">À brancher : l'export ELAP Recettes (titres émis et encaissés) sera rapproché des factures OPCO de YPAREO, par n° de facture et par tiers.</p>
+</section>
+
+<section id="dictionnaire" hidden>
+<div class="head"><h2>Dictionnaire des informations YPAREO</h2><select id="sel-dico" aria-label="Thème"><option value="">Tous les thèmes</option></select></div>
+<p class="sub">Chaque champ, où le trouver dans YPAREO, ce qu'il signifie, le contrôle à faire et les pages qu'il alimente.</p>
+<div class="tw"><table><thead><tr><th>Thème</th><th>Champ</th><th>Où dans YPAREO</th><th>Définition</th><th>Contrôle</th><th>Pages</th></tr></thead><tbody id="t-dico"></tbody></table></div>
+</section>
+
+<details><summary>Définitions et règles de calcul</summary>
+<p>Taux facturé : total facturé divisé par total échéancé. Reste à facturer : total échéancé moins total facturé.</p>
+<p>Trop facturé : facturé supérieur au total contrat. Échéancier différent du contrat : écart de plus d'1 € entre total échéancé et total contrat, souvent après une rupture non recalée.</p>
+<p>Échéance en retard : prochaine échéance dont la date est passée et qui n'est pas facturée.</p>
+<p>Certificat de solde éligible : toutes les échéances facturées, et contrat terminé ou rompu.</p>
+<p>Rupture précoce : rupture moins de 3 mois après le début du contrat.</p>
+</details>
+</main>
+<div id="tip" class="tip" hidden></div>
+<script>
+// Fichier généré par outils/generer_data_js.py : ne pas modifier à la main.
+window.SID_DATA = {
+ "contrats": [
+  {
+   "id": "C01",
+   "entreprise": "SAS PETRACCO",
+   "formation": "BAC PRO Maint. véhic. opt B",
+   "niveau": "BAC PRO",
+   "groupe": "2-3 BAC PRO MV OPT B",
+   "debut": "2025-09-29",
+   "fin": "2027-08-31",
+   "rupture": "2026-01-26",
+   "idcc": "1090",
+   "financeur": "OPCO MOBILITES",
+   "npec": "8739",
+   "total_contrat": "2873.1",
+   "total_echeances": "2873.1",
+   "total_facture": "2873.1",
+   "nb_ech_fact": "1",
+   "nb_ech_total": "1",
+   "derniere_echeance": "29/09/25 au 26/01/26",
+   "prochaine_date": "",
+   "prochaine_montant": ""
+  },
+  {
+   "id": "C02",
+   "entreprise": "SOTEXTHO",
+   "formation": "BTS Maint. systèmes A",
+   "niveau": "BTS",
+   "groupe": "2BTS MAINT.SYST.",
+   "debut": "2024-10-14",
+   "fin": "2026-08-31",
+   "rupture": "",
+   "idcc": "0018",
+   "financeur": "OPCO 2I",
+   "npec": "10500",
+   "total_contrat": "20125",
+   "total_echeances": "20125",
+   "total_facture": "20125",
+   "nb_ech_fact": "6",
+   "nb_ech_total": "6",
+   "derniere_echeance": "14/07/26 au 31/08/26",
+   "prochaine_date": "",
+   "prochaine_montant": ""
+  },
+  {
+   "id": "C03",
+   "entreprise": "KONE",
+   "formation": "BTS Maint. système D ascenseur",
+   "niveau": "BTS",
+   "groupe": "1BTS MS.OPT D ASCENS",
+   "debut": "2025-09-08",
+   "fin": "2027-08-27",
+   "rupture": "",
+   "idcc": "3248",
+   "financeur": "OPCO 2I",
+   "npec": "10912",
+   "total_contrat": "21824",
+   "total_echeances": "21824",
+   "total_facture": "15276.8",
+   "nb_ech_fact": "4",
+   "nb_ech_total": "6",
+   "derniere_echeance": "08/09/26 au 07/03/27",
+   "prochaine_date": "2027-03-08",
+   "prochaine_montant": "3273.6"
+  },
+  {
+   "id": "C04",
+   "entreprise": "GUINTOLI",
+   "formation": "CAP Conduct. engins de TP",
+   "niveau": "CAP",
+   "groupe": "2CAP CONDUCTEUR EN",
+   "debut": "2025-09-01",
+   "fin": "2026-08-31",
+   "rupture": "",
+   "idcc": "1702",
+   "financeur": "OPCO CONSTRUCTYS",
+   "npec": "9370",
+   "total_contrat": "9370",
+   "total_echeances": "9370",
+   "total_facture": "9370",
+   "nb_ech_fact": "4",
+   "nb_ech_total": "4",
+   "derniere_echeance": "31/08/26 au 31/08/26",
+   "prochaine_date": "",
+   "prochaine_montant": ""
+  },
+  {
+   "id": "C05",
+   "entreprise": "CARROSSERIE ABADIE YANNICK",
+   "formation": "BAC PRO Carrossier peint.",
+   "niveau": "BAC PRO",
+   "groupe": "2-3 BAC PRO CARROS",
+   "debut": "2024-09-02",
+   "fin": "2026-08-31",
+   "rupture": "",
+   "idcc": "1090",
+   "financeur": "OPCO MOBILITES",
+   "npec": "8623",
+   "total_contrat": "17246",
+   "total_echeances": "17246",
+   "total_facture": "17246",
+   "nb_ech_fact": "6",
+   "nb_ech_total": "6",
+   "derniere_echeance": "02/06/26 au 31/08/26",
+   "prochaine_date": "",
+   "prochaine_montant": ""
+  },
+  {
+   "id": "C06",
+   "entreprise": "CHARPENTE BOIS COUVERTURE",
+   "formation": "CAP Couvreur",
+   "niveau": "CAP",
+   "groupe": "1CAP COUVREUR (65)",
+   "debut": "2025-09-03",
+   "fin": "2027-08-31",
+   "rupture": "",
+   "idcc": "1596",
+   "financeur": "OPCO CONSTRUCTYS",
+   "npec": "6660",
+   "total_contrat": "13283.51",
+   "total_echeances": "13283.51",
+   "total_facture": "9324",
+   "nb_ech_fact": "4",
+   "nb_ech_total": "7",
+   "derniere_echeance": "03/09/26 au 02/03/27",
+   "prochaine_date": "2027-03-03",
+   "prochaine_montant": "1998"
+  },
+  {
+   "id": "C07",
+   "entreprise": "SARL LE FOURNIL DE BLAISE",
+   "formation": "BP Boulanger",
+   "niveau": "BP",
+   "groupe": "2BP BOULANGER (65)",
+   "debut": "2024-08-19",
+   "fin": "2026-08-31",
+   "rupture": "",
+   "idcc": "0843",
+   "financeur": "OPCO EP",
+   "npec": "6847",
+   "total_contrat": "14264.58",
+   "total_echeances": "14264.58",
+   "total_facture": "14264.58",
+   "nb_ech_fact": "7",
+   "nb_ech_total": "7",
+   "derniere_echeance": "19/08/26 au 31/08/26",
+   "prochaine_date": "",
+   "prochaine_montant": ""
+  },
+  {
+   "id": "C08",
+   "entreprise": "CAMION SERVICES 31",
+   "formation": "CAP Maintenance véhicule",
+   "niveau": "CAP",
+   "groupe": "CAP MV OPT B TR",
+   "debut": "2025-09-15",
+   "fin": "2026-11-15",
+   "rupture": "",
+   "idcc": "1090",
+   "financeur": "OPCO MOBILITES",
+   "npec": "7807",
+   "total_contrat": "6844.49",
+   "total_echeances": "6844.49",
+   "total_facture": "6844.49",
+   "nb_ech_fact": "5",
+   "nb_ech_total": "5",
+   "derniere_echeance": "15/11/26 au 15/11/26",
+   "prochaine_date": "",
+   "prochaine_montant": ""
+  },
+  {
+   "id": "C09",
+   "entreprise": "AUX PETITS BANNETONS",
+   "formation": "CAP Boulanger 1 an",
+   "niveau": "CAP",
+   "groupe": "CAP-1AN BOULANGER",
+   "debut": "2025-09-01",
+   "fin": "2026-08-31",
+   "rupture": "2025-11-09",
+   "idcc": "0843",
+   "financeur": "OPCO EP",
+   "npec": "6750",
+   "total_contrat": "1294.52",
+   "total_echeances": "1153.56",
+   "total_facture": "1153.56",
+   "nb_ech_fact": "1",
+   "nb_ech_total": "1",
+   "derniere_echeance": "01/09/25 au 09/11/25",
+   "prochaine_date": "",
+   "prochaine_montant": ""
+  },
+  {
+   "id": "C10",
+   "entreprise": "API RESTAURATION",
+   "formation": "CAP Comm. services hôtel",
+   "niveau": "CAP",
+   "groupe": "2CAP COMM.SERV.HOT",
+   "debut": "2025-09-01",
+   "fin": "2026-08-31",
+   "rupture": "",
+   "idcc": "1266",
+   "financeur": "AKTO",
+   "npec": "6642",
+   "total_contrat": "6560.76",
+   "total_echeances": "5877.72",
+   "total_facture": "5877.72",
+   "nb_ech_fact": "1",
+   "nb_ech_total": "1",
+   "derniere_echeance": "09/10/25 au 12/10/25",
+   "prochaine_date": "",
+   "prochaine_montant": ""
+  },
+  {
+   "id": "C11",
+   "entreprise": "",
+   "formation": "BTS Services presta. sect.",
+   "niveau": "BTS",
+   "groupe": "1BTS SP 3S (GRETA)",
+   "debut": "2026-06-16",
+   "fin": "2026-12-15",
+   "rupture": "",
+   "idcc": "",
+   "financeur": "",
+   "npec": "0",
+   "total_contrat": "0",
+   "total_echeances": "0",
+   "total_facture": "0",
+   "nb_ech_fact": "0",
+   "nb_ech_total": "0",
+   "derniere_echeance": "",
+   "prochaine_date": "",
+   "prochaine_montant": ""
+  },
+  {
+   "id": "C12",
+   "entreprise": "OCFEU",
+   "formation": "CAP Comm. services hôtel",
+   "niveau": "CAP",
+   "groupe": "1CAP COMM. SERV. HO",
+   "debut": "2025-11-24",
+   "fin": "2027-08-29",
+   "rupture": "2026-01-17",
+   "idcc": "1979",
+   "financeur": "AKTO",
+   "npec": "6687",
+   "total_contrat": "1007.63",
+   "total_echeances": "4323.65",
+   "total_facture": "4323.65",
+   "nb_ech_fact": "2",
+   "nb_ech_total": "2",
+   "derniere_echeance": "24/05/26 au 17/07/26",
+   "prochaine_date": "",
+   "prochaine_montant": ""
+  },
+  {
+   "id": "C13",
+   "entreprise": "PAROT VI",
+   "formation": "BAC PRO Maint. véhic. opt B",
+   "niveau": "BAC PRO",
+   "groupe": "2-3 BAC PRO MV OPT B",
+   "debut": "2025-09-01",
+   "fin": "2027-08-31",
+   "rupture": "2025-10-29",
+   "idcc": "1090",
+   "financeur": "OPCO MOBILITES",
+   "npec": "8739",
+   "total_contrat": "1412.61",
+   "total_echeances": "5770.13",
+   "total_facture": "0",
+   "nb_ech_fact": "0",
+   "nb_ech_total": "2",
+   "derniere_echeance": "",
+   "prochaine_date": "2025-09-01",
+   "prochaine_montant": "3495.6"
+  },
+  {
+   "id": "C14",
+   "entreprise": "GARAGE POIDS LOURDS DU GIROU",
+   "formation": "CAP Maintenance véhicule",
+   "niveau": "CAP",
+   "groupe": "CAP MV OPT B TR",
+   "debut": "2025-10-01",
+   "fin": "2027-10-31",
+   "rupture": "",
+   "idcc": "1090",
+   "financeur": "OPCO MOBILITES",
+   "npec": "7807",
+   "total_contrat": "16277.06",
+   "total_echeances": "16277.06",
+   "total_facture": "10929.8",
+   "nb_ech_fact": "4",
+   "nb_ech_total": "7",
+   "derniere_echeance": "01/10/26 au 31/03/27",
+   "prochaine_date": "2027-04-01",
+   "prochaine_montant": "2342.1"
+  },
+  {
+   "id": "C15",
+   "entreprise": "BOISSONNADE",
+   "formation": "CS Tech. énergies renouv.",
+   "niveau": "CS",
+   "groupe": "CS4 TER OPT. B ENERG",
+   "debut": "2025-09-15",
+   "fin": "2026-08-31",
+   "rupture": "",
+   "idcc": "1597",
+   "financeur": "OPCO CONSTRUCTYS",
+   "npec": "7219",
+   "total_contrat": "6942.11",
+   "total_echeances": "6942.11",
+   "total_facture": "6942.11",
+   "nb_ech_fact": "2",
+   "nb_ech_total": "2",
+   "derniere_echeance": "15/03/26 au 31/08/26",
+   "prochaine_date": "",
+   "prochaine_montant": ""
+  },
+  {
+   "id": "C16",
+   "entreprise": "Restaurant Les saveurs du Quai",
+   "formation": "CAP Cuisine",
+   "niveau": "CAP",
+   "groupe": "2CAP CUISINE",
+   "debut": "2024-06-03",
+   "fin": "2026-08-31",
+   "rupture": "2026-06-24",
+   "idcc": "1979",
+   "financeur": "AKTO",
+   "npec": "5888",
+   "total_contrat": "12266.67",
+   "total_echeances": "13248",
+   "total_facture": "13248",
+   "nb_ech_fact": "7",
+   "nb_ech_total": "7",
+   "derniere_echeance": "03/06/26 au 24/06/26",
+   "prochaine_date": "",
+   "prochaine_montant": ""
+  },
+  {
+   "id": "C17",
+   "entreprise": "SCHINDLER",
+   "formation": "BTS Maint. systèmes A",
+   "niveau": "BTS",
+   "groupe": "2BTS MS OPT A SYST",
+   "debut": "2024-09-16",
+   "fin": "2026-06-30",
+   "rupture": "",
+   "idcc": "3248",
+   "financeur": "OPCO 2I",
+   "npec": "10912",
+   "total_contrat": "20005.33",
+   "total_echeances": "20005.33",
+   "total_facture": "20005.33",
+   "nb_ech_fact": "6",
+   "nb_ech_total": "6",
+   "derniere_echeance": "16/06/26 au 30/06/26",
+   "prochaine_date": "",
+   "prochaine_montant": ""
+  }
+ ],
+ "dictionnaire": [
+  {
+   "theme": "Apprenant et parcours",
+   "champ": "Apprenant, Civ.",
+   "ecran": "Écran Contrats",
+   "definition": "Nom, prénom et civilité de l'apprenant",
+   "controle": "Ajouter le code apprenant : un nom n'est pas unique. Pseudonymiser dans les rapports",
+   "pages": "Fiche contrat, Effectifs"
+  },
+  {
+   "theme": "Apprenant et parcours",
+   "champ": "Groupe",
+   "ecran": "Écran Contrats, tableaux de bord",
+   "definition": "Classe ou promotion, ex. 2-3 BAC PRO MV OPT B",
+   "controle": "Chaque groupe rattaché à une formation et à un site",
+   "pages": "Contrats, Effectifs et heures"
+  },
+  {
+   "theme": "Apprenant et parcours",
+   "champ": "Formation",
+   "ecran": "Écran Contrats, tableaux de bord (933)",
+   "definition": "Diplôme préparé",
+   "controle": "Niveau déduit (CAP, BAC PRO, BTS, BP, CS) ; correspondance avec le code analytique ELAP",
+   "pages": "Toutes les pages"
+  },
+  {
+   "theme": "Apprenant et parcours",
+   "champ": "Site",
+   "ecran": "Tableaux de bord (208)",
+   "definition": "Établissement de formation",
+   "controle": "Base de la sécurité par site",
+   "pages": "Effectifs et heures"
+  },
+  {
+   "theme": "Apprenant et parcours",
+   "champ": "Secteur d'activité",
+   "ecran": "Tableaux de bord (53)",
+   "definition": "Secteur de la formation",
+   "controle": "Regroupement des analyses",
+   "pages": "Effectifs et heures"
+  },
+  {
+   "theme": "Contrat",
+   "champ": "Déb. contrat, Fin contrat",
+   "ecran": "Écran Contrats",
+   "definition": "Période du contrat d'apprentissage",
+   "controle": "Fin postérieure au début ; contrats en cours à une date",
+   "pages": "Contrats, Fiche contrat"
+  },
+  {
+   "theme": "Contrat",
+   "champ": "Résil. contrat",
+   "ecran": "Écran Contrats",
+   "definition": "Date de rupture du contrat",
+   "controle": "Si renseignée, total contrat et échéancier doivent être recalculés",
+   "pages": "Contrats, Échéances"
+  },
+  {
+   "theme": "Contrat",
+   "champ": "Couleur de ligne",
+   "ecran": "Écran Contrats",
+   "definition": "Rouge : contrat rompu ou montant recalculé",
+   "controle": "Sert d'alerte visuelle",
+   "pages": "Financement OPCO"
+  },
+  {
+   "theme": "Contrat",
+   "champ": "Avec ou sans contrat à la date",
+   "ecran": "Tableau de bord Effectif en date du",
+   "definition": "Inscrits avec ou sans contrat signé",
+   "controle": "Suivre les inscrits sans contrat",
+   "pages": "Effectifs et heures"
+  },
+  {
+   "theme": "Entreprise et branche",
+   "champ": "Entreprise",
+   "ecran": "Écran Contrats",
+   "definition": "Employeur de l'apprenti",
+   "controle": "Obligatoire ; SIRET pour relier aux tiers ELAP",
+   "pages": "Fiche contrat, ELAP"
+  },
+  {
+   "theme": "Entreprise et branche",
+   "champ": "Convention collective",
+   "ecran": "Écran Contrats",
+   "definition": "Code IDCC de la branche",
+   "controle": "Détermine l'OPCO et le NPEC",
+   "pages": "Contrats et ruptures"
+  },
+  {
+   "theme": "Entreprise et branche",
+   "champ": "Partenaire financeur",
+   "ecran": "Écran Contrats",
+   "definition": "OPCO qui finance le contrat",
+   "controle": "Obligatoire pour facturer",
+   "pages": "Financement OPCO"
+  },
+  {
+   "theme": "Montants",
+   "champ": "NPEC contrat",
+   "ecran": "Écran Contrats",
+   "definition": "Niveau de prise en charge annuel fixé par la branche",
+   "controle": "Total contrat proche du NPEC proratisé à la durée",
+   "pages": "Financement OPCO, Fiche contrat"
+  },
+  {
+   "theme": "Montants",
+   "champ": "Total contrat",
+   "ecran": "Écran Contrats",
+   "definition": "Montant total pris en charge, proratisé en cas de rupture",
+   "controle": "Comparé au total échéancé et au facturé",
+   "pages": "Financement OPCO"
+  },
+  {
+   "theme": "Montants",
+   "champ": "Total éch.",
+   "ecran": "Écran Contrats",
+   "definition": "Somme des échéances prévues",
+   "controle": "Doit égaler le total contrat",
+   "pages": "Financement OPCO, Échéances"
+  },
+  {
+   "theme": "Montants",
+   "champ": "Total facturé",
+   "ecran": "Écran Contrats",
+   "definition": "Montant déjà facturé à l'OPCO",
+   "controle": "Ne doit pas dépasser le total contrat",
+   "pages": "Financement OPCO"
+  },
+  {
+   "theme": "Montants",
+   "champ": "% Facturé",
+   "ecran": "Écran Contrats",
+   "definition": "Facturé rapporté à l'échéancé",
+   "controle": "100 % attendu en fin de contrat",
+   "pages": "Échéances"
+  },
+  {
+   "theme": "Montants",
+   "champ": "Reste à charge (RAC)",
+   "ecran": "Extraire RAC",
+   "definition": "Montant restant à la charge de l'entreprise",
+   "controle": "Suivi de facturation entreprise",
+   "pages": "Financement OPCO"
+  },
+  {
+   "theme": "Montants",
+   "champ": "Participation obligatoire",
+   "ecran": "Extraire participation obligatoire",
+   "definition": "Montant dû par l'employeur",
+   "controle": "Suivi de facturation entreprise",
+   "pages": "Financement OPCO"
+  },
+  {
+   "theme": "Échéancier",
+   "champ": "Nb éch. fac.",
+   "ecran": "Écran Contrats",
+   "definition": "Échéances facturées sur le total, ex. 4 sur 7",
+   "controle": "Avancement de la facturation",
+   "pages": "Échéances"
+  },
+  {
+   "theme": "Échéancier",
+   "champ": "Dernière échéance facturée",
+   "ecran": "Écran Contrats",
+   "definition": "Période et montant de la dernière facture",
+   "controle": "Cohérence avec la date du jour",
+   "pages": "Fiche contrat"
+  },
+  {
+   "theme": "Échéancier",
+   "champ": "Prochaine échéance",
+   "ecran": "Écran Contrats",
+   "definition": "Période et montant à facturer ensuite",
+   "controle": "Date passée et non facturée : retard",
+   "pages": "Échéances"
+  },
+  {
+   "theme": "Échéancier",
+   "champ": "Certificat de réalisation de solde",
+   "ecran": "Filtre Financier, onglet Bureautique",
+   "definition": "Dossiers dont toutes les échéances sont facturées",
+   "controle": "À générer puis télétransmettre à l'OPCO",
+   "pages": "Échéances"
+  },
+  {
+   "theme": "Tableaux de bord",
+   "champ": "Effectif en date du",
+   "ecran": "Tableau de bord",
+   "definition": "Inscrits à une date, comparaison N-1 et N-2",
+   "controle": "Photo mensuelle figée",
+   "pages": "Effectifs et heures"
+  },
+  {
+   "theme": "Tableaux de bord",
+   "champ": "Heures apprenants",
+   "ecran": "Tableau de bord",
+   "definition": "Heures prévues, réalisées et absences",
+   "controle": "Taux de présence",
+   "pages": "Effectifs et heures"
+  },
+  {
+   "theme": "Tableaux de bord",
+   "champ": "Heures formateurs",
+   "ecran": "Tableau de bord",
+   "definition": "Heures par formateur et statut",
+   "controle": "Comparées aux vacations payées dans ELAP",
+   "pages": "Effectifs et heures, ELAP"
+  },
+  {
+   "theme": "Tableaux de bord",
+   "champ": "Heures groupes FL et planning",
+   "ecran": "Tableau de bord",
+   "definition": "Heures planifiées par groupe",
+   "controle": "Planifié contre réalisé",
+   "pages": "Effectifs et heures"
+  },
+  {
+   "theme": "Tableaux de bord",
+   "champ": "Heures réalisées personnel",
+   "ecran": "Tableau de bord",
+   "definition": "Activité du personnel",
+   "controle": "Charge RH",
+   "pages": "Effectifs et heures"
+  },
+  {
+   "theme": "Tableaux de bord",
+   "champ": "Qualité",
+   "ecran": "Tableau de bord",
+   "definition": "Enquêtes de satisfaction et réclamations",
+   "controle": "Phase 2",
+   "pages": "—"
+  },
+  {
+   "theme": "Tableaux de bord",
+   "champ": "Recrutement",
+   "ecran": "Tableau de bord",
+   "definition": "Premiers contacts et candidatures",
+   "controle": "Phase 2",
+   "pages": "—"
+  }
+ ],
+ "elap_dp": [
+  {
+   "statut": "Payée",
+   "nombre": "4011"
+  },
+  {
+   "statut": "Mise au paiement",
+   "nombre": "69"
+  },
+  {
+   "statut": "Annulée",
+   "nombre": "62"
+  },
+  {
+   "statut": "Sans DP",
+   "nombre": "38"
+  },
+  {
+   "statut": "Brouillon",
+   "nombre": "6"
+  },
+  {
+   "statut": "Validation ordonnateur",
+   "nombre": "1"
+  },
+  {
+   "statut": "Prise en charge",
+   "nombre": "0"
+  }
+ ],
+ "sample_presence": [
+  {
+   "mois": "2026-09",
+   "taux_presence": "95.0"
+  },
+  {
+   "mois": "2026-10",
+   "taux_presence": "94.0"
+  },
+  {
+   "mois": "2026-11",
+   "taux_presence": "93.5"
+  },
+  {
+   "mois": "2026-12",
+   "taux_presence": "92.0"
+  }
+ ],
+ "sample_vacations": [
+  {
+   "niveau": "CAP",
+   "planifiees": "720",
+   "realisees": "690",
+   "payees": "676"
+  },
+  {
+   "niveau": "BAC PRO",
+   "planifiees": "480",
+   "realisees": "450",
+   "payees": "442"
+  },
+  {
+   "niveau": "BTS",
+   "planifiees": "420",
+   "realisees": "392",
+   "payees": "385"
+  },
+  {
+   "niveau": "BP",
+   "planifiees": "140",
+   "realisees": "120",
+   "payees": "116"
+  },
+  {
+   "niveau": "CS",
+   "planifiees": "100",
+   "realisees": "90",
+   "payees": "86"
+  }
+ ],
+ "totaux": [
+  {
+   "total_contrat": "43957084.23",
+   "total_echeances": "44339752.49",
+   "total_facture": "38241373.72"
+  }
+ ],
+ "genere_le": "2026-12-04"
+};
+
+// Calculs du SID : chaque indicateur est calculé à partir des données de js/data.js.
+(function () {
+  const n = (v) => (v === null || v === undefined || v === '') ? 0 : +v;
+  const d = (s) => s ? new Date(s + 'T00:00:00') : null;
+  const MOIS = 2629800000; // durée moyenne d'un mois en millisecondes
+  const somme = (arr, f) => arr.reduce((s, x) => s + f(x), 0);
+  const arrondi = (v, dec = 2) => Math.round(v * 10 ** dec) / 10 ** dec;
+
+  function calculer(D, aujourdhui) {
+    const t = aujourdhui || (() => { const x = new Date(); x.setHours(0, 0, 0, 0); return x; })();
+    const contrats = D.contrats;
+    const tot = D.totaux[0];
+
+    const global = {
+      taux_facture: arrondi(n(tot.total_facture) / n(tot.total_echeances) * 100, 1),
+      reste: arrondi(n(tot.total_echeances) - n(tot.total_facture)),
+      ecart: arrondi(n(tot.total_echeances) - n(tot.total_contrat))
+    };
+
+    // Échéancé et facturé par financeur
+    const m = new Map();
+    contrats.filter((c) => c.financeur).forEach((c) => {
+      const a = m.get(c.financeur) || {financeur: c.financeur, contrats: 0, echeance: 0, facture: 0};
+      a.contrats += 1; a.echeance += n(c.total_echeances); a.facture += n(c.total_facture);
+      m.set(c.financeur, a);
+    });
+    const parFinanceur = [...m.values()].map((a) => ({...a, taux: arrondi(a.facture / a.echeance * 100, 1)})).sort((a, b) => b.echeance - a.echeance);
+
+    // Anomalies
+    const anomalies = [];
+    contrats.forEach((c) => {
+      const ct = n(c.total_contrat), ec = n(c.total_echeances), fa = n(c.total_facture);
+      const base = {id: c.id, entreprise: c.entreprise || '(sans entreprise)', financeur: c.financeur || '—'};
+      if (!c.financeur) { anomalies.push({...base, anomalie: 'Contrat incomplet', gravite: 'warn', montant: null}); return; }
+      if (fa - ct > 1) anomalies.push({...base, anomalie: 'Trop facturé', gravite: 'bad', montant: arrondi(fa - ct)});
+      else if (Math.abs(ec - ct) > 1) anomalies.push({...base, anomalie: c.rupture ? 'Échéancier non recalé après rupture' : 'Échéancier différent du contrat', gravite: 'warn', montant: arrondi(ec - ct)});
+      if (c.prochaine_date && d(c.prochaine_date) < t) anomalies.push({...base, anomalie: 'Échéance en retard de facturation', gravite: 'bad', montant: n(c.prochaine_montant)});
+    });
+
+    // Indicateurs contrats et échéances
+    const rompus = contrats.filter((c) => c.rupture);
+    const np = contrats.filter((c) => n(c.npec) > 0);
+    const nx = contrats.filter((c) => c.prochaine_date);
+    const late = nx.filter((c) => d(c.prochaine_date) < t), soon = nx.filter((c) => d(c.prochaine_date) >= t);
+    const ef = somme(contrats, (c) => n(c.nb_ech_fact)), et = somme(contrats, (c) => n(c.nb_ech_total));
+    const eligibles = contrats.filter((c) => n(c.nb_ech_total) > 0 && n(c.nb_ech_fact) === n(c.nb_ech_total) && (c.rupture || d(c.fin) < t));
+    const kc = {
+      contrats: contrats.length,
+      en_cours: contrats.filter((c) => !c.rupture && d(c.debut) <= t && d(c.fin) >= t).length,
+      rompus: rompus.length,
+      taux_rupture: arrondi(rompus.length / contrats.length * 100, 1),
+      ruptures_precoces: rompus.filter((c) => (d(c.rupture) - d(c.debut)) / MOIS < 3).length,
+      npec_moyen: Math.round(somme(np, (c) => n(c.npec)) / np.length),
+      ech_fact: ef, ech_total: et, pct_echeances: arrondi(ef / et * 100, 1),
+      a_venir_n: soon.length, a_venir_mt: arrondi(somme(soon, (c) => n(c.prochaine_montant))),
+      retard_n: late.length, retard_mt: arrondi(somme(late, (c) => n(c.prochaine_montant))),
+      certificats: eligibles.length
+    };
+
+    const parNiveau = ['CAP', 'BAC PRO', 'BTS', 'BP', 'CS'].map((niveau) => ({
+      niveau, contrats: contrats.filter((c) => c.niveau === niveau).length,
+      rompus: contrats.filter((c) => c.niveau === niveau && c.rupture).length
+    }));
+
+    const mi = new Map();
+    contrats.filter((c) => c.idcc).forEach((c) => mi.set(c.idcc, (mi.get(c.idcc) || 0) + 1));
+    const parIdcc = [...mi].map(([idcc, nb]) => ({idcc, contrats: nb})).sort((a, b) => b.contrats - a.contrats);
+
+    const ruptures = rompus.map((c) => ({entreprise: c.entreprise, formation: c.formation, debut: c.debut, rupture: c.rupture, duree_mois: arrondi((d(c.rupture) - d(c.debut)) / MOIS, 1)})).sort((a, b) => a.duree_mois - b.duree_mois);
+
+    const pct = (c) => n(c.total_echeances) ? Math.round(n(c.total_facture) / n(c.total_echeances) * 100) : 0;
+    const tranches = [['100 %', (v) => v === 100], ['60 à 99 %', (v) => v >= 60 && v < 100], ['1 à 59 %', (v) => v > 0 && v < 60], ['0 %', (v) => v === 0]]
+      .map(([tranche, f]) => ({tranche, contrats: contrats.filter((c) => f(pct(c))).length}));
+
+    const prochaines = nx.map((c) => ({entreprise: c.entreprise, date: c.prochaine_date, montant: n(c.prochaine_montant), statut: d(c.prochaine_date) < t ? 'En retard' : 'À venir'})).sort((a, b) => a.date < b.date ? -1 : 1);
+    const certificats = eligibles.map((c) => ({entreprise: c.entreprise, financeur: c.financeur, facture: n(c.total_facture)}));
+
+    const vac = D.sample_vacations, pres = D.sample_presence;
+    const p = somme(vac, (r) => n(r.planifiees)), r = somme(vac, (x) => n(x.realisees)), y = somme(vac, (x) => n(x.payees));
+    const hk = {planifiees: p, realisees: r, payees: y, taux_realise: arrondi(r / p * 100, 1), non_payees: r - y, presence: pres.length ? n(pres[pres.length - 1].taux_presence) : null};
+
+    const dp = D.elap_dp; const get = (s) => n((dp.find((x) => x.statut === s) || {}).nombre);
+    const totDp = somme(dp, (x) => n(x.nombre));
+    const ek = {total: totDp, payees: get('Payée'), taux_paye: arrondi(get('Payée') / totDp * 100, 1),
+      a_traiter: get('Sans DP') + get('Brouillon') + get('Validation ordonnateur') + get('Mise au paiement') + get('Prise en charge')};
+
+    return {totaux: {total_contrat: n(tot.total_contrat), total_echeances: n(tot.total_echeances), total_facture: n(tot.total_facture)},
+      global, parFinanceur, anomalies, nbAnomalies: anomalies.length, kc, parNiveau, parIdcc, ruptures, tranches, prochaines, certificats, hk, ek};
+  }
+
+  window.SID_CALCULS = {calculer, n, d};
+})();
+
+// Graphiques en SVG, sans bibliothèque externe : le projet fonctionne hors ligne.
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs = {}, parent) => {
+    const e = document.createElementNS(NS, tag);
+    Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v));
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const tip = () => document.getElementById('tip');
+  const montrer = (ev, texte) => { const t = tip(); t.hidden = false; t.textContent = texte; t.style.left = (ev.clientX + 12) + 'px'; t.style.top = (ev.clientY - 36) + 'px'; };
+  const cacher = () => { tip().hidden = true; };
+
+  function graduation(max) {
+    const brut = max / 4, p = 10 ** Math.floor(Math.log10(brut || 1));
+    const pas = [1, 2, 2.5, 5, 10].map((k) => k * p).find((k) => k >= brut) || brut;
+    return {pas, haut: Math.ceil(max / pas) * pas || 1};
+  }
+
+  // Barres groupées. series : [{key, label, couleur, contour}]
+  function barres(conteneur, lignes, {cat, series, fmt, fmtAxe, h = 240, gauche = 60, label}) {
+    conteneur.replaceChildren();
+    const W = conteneur.clientWidth || 600, H = h, m = {t: 10, r: 10, b: 28, l: gauche};
+    const svg = el('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': label}, conteneur);
+    const max = Math.max(...lignes.flatMap((r) => series.map((s) => +r[s.key] || 0)));
+    const {pas, haut} = graduation(max);
+    const y = (v) => H - m.b - (v / haut) * (H - m.t - m.b);
+    for (let v = 0; v <= haut + 1e-9; v += pas) {
+      el('line', {x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: css('--grid')}, svg);
+      const t = el('text', {x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end'}, svg); t.textContent = fmtAxe(v);
+    }
+    const bande = (W - m.l - m.r) / lignes.length, larg = Math.min(24, bande * 0.7 / series.length);
+    lignes.forEach((r, i) => {
+      const x0 = m.l + i * bande + (bande - larg * series.length - 4 * (series.length - 1)) / 2;
+      series.forEach((s, j) => {
+        const v = +r[s.key] || 0;
+        const rect = el('rect', {x: x0 + j * (larg + 4), y: y(v), width: larg, height: Math.max(0, y(0) - y(v)), rx: 3,
+          fill: s.contour ? 'transparent' : s.couleur, stroke: s.contour ? css('--muted-chart') : 'none', 'stroke-width': 1.5}, svg);
+        rect.addEventListener('pointermove', (ev) => montrer(ev, `${r[cat]} · ${s.label} : ${fmt(v)}`));
+        rect.addEventListener('pointerleave', cacher);
+      });
+      const t = el('text', {x: m.l + i * bande + bande / 2, y: H - 8, 'text-anchor': 'middle'}, svg);
+      t.textContent = r[cat].replace('OPCO ', '');
+    });
+    el('line', {x1: m.l, x2: W - m.r, y1: y(0), y2: y(0), stroke: css('--muted-chart')}, svg);
+  }
+
+  // Courbe avec étiquettes de valeur
+  function courbe(conteneur, lignes, {x, y: cle, min, max, fmt, fmtX, label}) {
+    conteneur.replaceChildren();
+    const W = conteneur.clientWidth || 600, H = 240, m = {t: 24, r: 20, b: 28, l: 44};
+    const svg = el('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': label}, conteneur);
+    const px = (i) => m.l + (lignes.length === 1 ? 0.5 : i / (lignes.length - 1)) * (W - m.l - m.r - 40) + 20;
+    const py = (v) => H - m.b - (v - min) / (max - min) * (H - m.t - m.b);
+    for (let v = min; v <= max; v += 5) {
+      el('line', {x1: m.l, x2: W - m.r, y1: py(v), y2: py(v), stroke: css('--grid')}, svg);
+      const t = el('text', {x: m.l - 6, y: py(v) + 4, 'text-anchor': 'end'}, svg); t.textContent = v + ' %';
+    }
+    el('polyline', {points: lignes.map((r, i) => `${px(i)},${py(+r[cle])}`).join(' '), fill: 'none', stroke: css('--c1'), 'stroke-width': 2}, svg);
+    lignes.forEach((r, i) => {
+      el('circle', {cx: px(i), cy: py(+r[cle]), r: 4, fill: css('--c1'), stroke: css('--bg'), 'stroke-width': 2}, svg);
+      const t = el('text', {x: px(i), y: py(+r[cle]) - 10, 'text-anchor': 'middle'}, svg); t.textContent = fmt(+r[cle]);
+      const tx = el('text', {x: px(i), y: H - 8, 'text-anchor': 'middle'}, svg); tx.textContent = fmtX(r[x]);
+    });
+  }
+
+  window.SID_GRAPHIQUES = {barres, courbe, css};
+})();
+
+// Affichage du SID : onglets, indicateurs, tableaux et graphiques.
+(function () {
+  const D = window.SID_DATA;
+  const {calculer, n} = window.SID_CALCULS;
+  const G = window.SID_GRAPHIQUES;
+  const R = calculer(D);
+
+  const F = {
+    eur: (v) => new Intl.NumberFormat('fr-FR', {style: 'currency', currency: 'EUR'}).format(v),
+    eur0: (v) => new Intl.NumberFormat('fr-FR', {style: 'currency', currency: 'EUR', maximumFractionDigits: 0}).format(v),
+    meur: (v) => (v / 1e6).toLocaleString('fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' M€',
+    keur: (v) => (v < 0 ? '−' : '+') + Math.round(Math.abs(v) / 1000).toLocaleString('fr-FR') + ' k€',
+    pct: (v) => Math.round(v) + ' %',
+    pct1: (v) => (+v).toLocaleString('fr-FR', {maximumFractionDigits: 1}) + ' %',
+    int: (v) => Math.round(v).toLocaleString('fr-FR'),
+    h: (v) => Math.round(v).toLocaleString('fr-FR') + ' h',
+    date: (iso) => iso ? iso.split('-').reverse().join('/') : '—'
+  };
+
+  // Onglets
+  const onglets = document.querySelectorAll('.tab');
+  const ouvrir = (id) => {
+    onglets.forEach((b) => b.classList.toggle('on', b.dataset.tab === id));
+    document.querySelectorAll('main > section').forEach((s) => { s.hidden = s.id !== id; });
+    history.replaceState(null, '', '#' + id);
+  };
+  onglets.forEach((b) => b.addEventListener('click', () => ouvrir(b.dataset.tab)));
+  const h = location.hash.slice(1);
+  if (h && document.querySelector(`main > section#${CSS.escape(h)}`)) ouvrir(h);
+
+  // Date de mise à jour : date de génération de js/data.js
+  document.getElementById('date-maj').textContent = D.genere_le ? F.date(D.genere_le) : '—';
+
+  // Indicateurs : data-kv="objet.champ" et data-fmt="format"
+  document.querySelectorAll('[data-kv]').forEach((e) => {
+    const v = e.dataset.kv.split('.').reduce((o, k) => (o == null ? o : o[k]), R);
+    e.textContent = (v === null || v === undefined) ? '—' : F[e.dataset.fmt](v);
+  });
+
+  // Aides pour les tableaux
+  const badge = (texte, cls) => { const s = document.createElement('span'); s.className = 'pill ' + cls; s.textContent = texte; return s; };
+  const barre = (part) => { const b = document.createElement('div'); b.className = 'bar'; const i = document.createElement('i'); i.style.width = Math.max(0.5, part) + '%'; b.appendChild(i); return b; };
+  const ligne = (tbody, cellules) => {
+    const tr = document.createElement('tr');
+    cellules.forEach(([v, cls]) => { const td = document.createElement('td'); if (cls) td.className = cls; if (v instanceof Node) td.appendChild(v); else td.textContent = v; tr.appendChild(td); });
+    tbody.appendChild(tr);
+  };
+  const remplir = (id, lignes, f) => { const tb = document.getElementById(id); tb.replaceChildren(); lignes.forEach((r) => ligne(tb, f(r))); };
+
+  // Financement OPCO
+  const selAnom = document.getElementById('sel-anom');
+  R.parFinanceur.forEach((r) => selAnom.add(new Option(r.financeur)));
+  const majAnom = () => remplir('t-anom', R.anomalies.filter((a) => !selAnom.value || a.financeur === selAnom.value),
+    (a) => [[a.entreprise], [a.financeur], [badge(a.anomalie, a.gravite)], [a.montant === null ? '—' : F.eur(a.montant), 'num']]);
+  selAnom.addEventListener('change', majAnom); majAnom();
+
+  // Contrats et ruptures
+  const maxIdcc = Math.max(...R.parIdcc.map((r) => r.contrats));
+  remplir('t-idcc', R.parIdcc, (r) => [[r.idcc], [String(r.contrats), 'num'], [barre(r.contrats / maxIdcc * 100)]]);
+  remplir('t-ruptures', R.ruptures, (r) => [[r.entreprise], [r.formation], [F.date(r.debut)], [F.date(r.rupture)], [r.duree_mois.toLocaleString('fr-FR'), 'num']]);
+
+  // Fiche contrat
+  const selFiche = document.getElementById('sel-fiche');
+  D.contrats.forEach((c) => selFiche.add(new Option((c.entreprise || '(sans entreprise)') + ' — ' + c.formation, c.id)));
+  const majFiche = () => {
+    const c = D.contrats.find((x) => x.id === selFiche.value) || D.contrats[0];
+    const t = new Date(); t.setHours(0, 0, 0, 0);
+    const ct = n(c.total_contrat), ec = n(c.total_echeances), fa = n(c.total_facture);
+    const v = {
+      statut: c.rupture ? 'Rompu le ' + F.date(c.rupture) : !c.financeur ? 'Contrat incomplet' : new Date(c.fin + 'T00:00:00') < t ? 'Terminé' : 'En cours',
+      entreprise: c.entreprise || '(sans entreprise)', formation: c.formation, groupe: c.groupe, niveau: c.niveau,
+      total_contrat: F.eur(ct), total_echeances: F.eur(ec), total_facture: F.eur(fa),
+      echeances: n(c.nb_ech_fact) + ' sur ' + n(c.nb_ech_total),
+      debut: F.date(c.debut), fin: F.date(c.fin), rupture: F.date(c.rupture),
+      idcc: c.idcc || '—', financeur: c.financeur || '—', npec: n(c.npec) ? F.eur(n(c.npec)) : '—',
+      derniere_echeance: c.derniere_echeance || '—',
+      prochaine: c.prochaine_date ? F.date(c.prochaine_date) + ' (' + F.eur(n(c.prochaine_montant)) + ')' : '—',
+      ecart: F.eur(ec - ct), reste: F.eur(ec - fa)
+    };
+    document.querySelectorAll('[data-f]').forEach((e) => { e.textContent = v[e.dataset.f]; });
+    document.querySelector('[data-f="statut"]').className = 'l ' + (c.rupture ? 'bad' : !c.financeur ? 'warn' : 'ok');
+    document.getElementById('fiche-bar').style.width = (ec ? Math.min(100, fa / ec * 100) : 0) + '%';
+    const ul = document.getElementById('fiche-pts'); ul.replaceChildren();
+    const pts = R.anomalies.filter((a) => a.id === c.id);
+    if (!pts.length) { const li = document.createElement('li'); li.textContent = 'Aucun point d’attention sur ce contrat.'; ul.appendChild(li); }
+    pts.forEach((a) => { const li = document.createElement('li'); li.appendChild(badge(a.anomalie, a.gravite)); if (a.montant !== null) li.append(' ' + F.eur(a.montant)); ul.appendChild(li); });
+  };
+  selFiche.value = 'C13';
+  selFiche.addEventListener('change', majFiche); majFiche();
+
+  // Échéances et certificats
+  remplir('t-prochaines', R.prochaines, (r) => [[r.entreprise], [F.date(r.date)], [F.eur(r.montant), 'num'], [badge(r.statut, r.statut === 'En retard' ? 'bad' : 'ok')]]);
+  remplir('t-certifs', R.certificats, (r) => [[r.entreprise], [r.financeur], [F.eur(r.facture), 'num']]);
+
+  // Effectifs et heures (données d'exemple)
+
+  // ELAP
+  remplir('t-dp', D.elap_dp, (r) => [[r.statut], [F.int(n(r.nombre)), 'num'], [barre(n(r.nombre) / R.ek.total * 100)]]);
+
+  // Dictionnaire
+  const selDico = document.getElementById('sel-dico');
+  [...new Set(D.dictionnaire.map((r) => r.theme))].forEach((t) => selDico.add(new Option(t)));
+  const majDico = () => remplir('t-dico', D.dictionnaire.filter((r) => !selDico.value || r.theme === selDico.value),
+    (r) => [[r.theme], [r.champ], [r.ecran], [r.definition], [r.controle], [r.pages]]);
+  selDico.addEventListener('change', majDico); majDico();
+  // Graphiques : dessinés à la largeur de leur bloc, redessinés à l'ouverture d'un onglet et au redimensionnement
+  const dessiner = () => {
+    G.barres(document.getElementById('g-opco'), R.parFinanceur, {cat: 'financeur', label: 'Échéancé et facturé par financeur', fmt: F.eur,
+      fmtAxe: (v) => Math.round(v / 1000) + ' k€', series: [{key: 'echeance', label: 'Échéancé', contour: true}, {key: 'facture', label: 'Facturé', couleur: G.css('--c1')}]});
+    G.barres(document.getElementById('g-niveau'), R.parNiveau, {cat: 'niveau', label: 'Contrats et ruptures par niveau', fmt: F.int, gauche: 36,
+      fmtAxe: (v) => Number.isInteger(v) ? v : '', series: [{key: 'contrats', label: 'Contrats', contour: true}, {key: 'rompus', label: 'Dont rompus', couleur: G.css('--c1')}]});
+    G.barres(document.getElementById('g-tranches'), R.tranches, {cat: 'tranche', label: 'Contrats par taux de facturation', fmt: F.int, gauche: 32, h: 200,
+      fmtAxe: (v) => Number.isInteger(v) ? v : '', series: [{key: 'contrats', label: 'Contrats', couleur: G.css('--c1')}]});
+    G.courbe(document.getElementById('g-presence'), D.sample_presence, {x: 'mois', y: 'taux_presence', min: 85, max: 100, fmt: F.pct1,
+      fmtX: (s) => new Date(s + '-01T00:00:00').toLocaleDateString('fr-FR', {month: 'short', year: '2-digit'}), label: 'Taux de présence mensuel, données d’exemple'});
+    G.barres(document.getElementById('g-vacations'), D.sample_vacations, {cat: 'niveau', label: 'Heures de vacation par niveau, données d’exemple', fmt: F.h, gauche: 48,
+      fmtAxe: (v) => v + ' h', series: [{key: 'planifiees', label: 'Planifiées', contour: true}, {key: 'realisees', label: 'Réalisées', couleur: G.css('--c1')}, {key: 'payees', label: 'Payées', couleur: G.css('--c2')}]});
+  };
+  dessiner();
+  window.addEventListener('resize', dessiner);
+  onglets.forEach((b) => b.addEventListener('click', dessiner));
+  window.addEventListener('beforeprint', () => { document.querySelectorAll('main > section').forEach((x) => { x.hidden = false; }); dessiner(); });
+  window.addEventListener('afterprint', () => { const on = document.querySelector('.tab.on'); ouvrir(on ? on.dataset.tab : 'financement'); });
+})();
+
+</script>
+</body>
+</html>
