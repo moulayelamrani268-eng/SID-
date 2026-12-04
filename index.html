@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SID YPAREO – ELAP</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="sd">
+<header>
+<h1>SID YPAREO – ELAP</h1>
+<p class="lede">Sur l'ensemble des contrats YPAREO, <b data-kv="global.taux_facture" data-fmt="pct"></b> de l'échéancé est facturé et il reste <b data-kv="global.reste" data-fmt="meur"></b> à facturer. Sur les contrats visibles, <b data-kv="nbAnomalies" data-fmt="int"></b> anomalies sont à traiter.</p>
+<p class="maj">Données mises à jour le <span id="date-maj"></span></p>
+</header>
+
+<nav class="tabs" aria-label="Pages du SID">
+<button class="tab on" data-tab="financement">Financement OPCO</button>
+<button class="tab" data-tab="contrats">Contrats et ruptures</button>
+<button class="tab" data-tab="fiche">Fiche contrat</button>
+<button class="tab" data-tab="echeances">Échéances et certificats</button>
+<button class="tab" data-tab="heures">Effectifs et heures</button>
+<button class="tab" data-tab="elap">ELAP dépenses</button>
+<button class="tab" data-tab="dictionnaire">Dictionnaire YPAREO</button>
+</nav>
+
+<section id="financement">
+<h2>Financement OPCO, tous contrats</h2>
+<p class="sub">Totaux de l'écran Contrats de YPAREO.</p>
+<div class="kpis">
+<div class="card"><p class="l">Total contrats</p><p class="v" data-kv="totaux.total_contrat" data-fmt="meur"></p></div>
+<div class="card"><p class="l">Total échéancé</p><p class="v" data-kv="totaux.total_echeances" data-fmt="meur"></p><p class="s">Écart avec les contrats : <span data-kv="global.ecart" data-fmt="keur"></span></p></div>
+<div class="card"><p class="l">Facturé</p><p class="v" data-kv="totaux.total_facture" data-fmt="meur"></p><p class="s"><span data-kv="global.taux_facture" data-fmt="pct"></span> de l'échéancé</p></div>
+<div class="card"><p class="l">Reste à facturer</p><p class="v" data-kv="global.reste" data-fmt="meur"></p></div>
+</div>
+<h2>Échéancé et facturé par financeur</h2>
+<p class="sub">Contrats visibles sur la capture.</p>
+<div class="leg"><span><i class="sw outline"></i>Échéancé</span><span><i class="sw c1"></i>Facturé</span></div>
+<div class="chart" id="g-opco"></div>
+<div class="head"><h2>Anomalies détectées</h2><select id="sel-anom" aria-label="Financeur"><option value="">Tous les financeurs</option></select></div>
+<p class="sub">Contrôles automatiques : contrat incomplet, trop facturé, échéancier différent du contrat, échéance en retard.</p>
+<div class="tw"><table><thead><tr><th>Entreprise</th><th>Financeur</th><th>Anomalie</th><th class="num">Montant</th></tr></thead><tbody id="t-anom"></tbody></table></div>
+</section>
+
+<section id="contrats" hidden>
+<h2>Contrats et ruptures</h2>
+<p class="sub">Contrats visibles sur la capture.</p>
+<div class="kpis">
+<div class="card"><p class="l">Contrats</p><p class="v" data-kv="kc.contrats" data-fmt="int"></p></div>
+<div class="card"><p class="l">En cours aujourd'hui</p><p class="v" data-kv="kc.en_cours" data-fmt="int"></p></div>
+<div class="card"><p class="l">Rompus</p><p class="v" data-kv="kc.rompus" data-fmt="int"></p><p class="s"><span data-kv="kc.taux_rupture" data-fmt="pct"></span> des contrats</p></div>
+<div class="card"><p class="l">Ruptures en moins de 3 mois</p><p class="v" data-kv="kc.ruptures_precoces" data-fmt="int"></p></div>
+<div class="card"><p class="l">NPEC moyen</p><p class="v" data-kv="kc.npec_moyen" data-fmt="eur0"></p></div>
+</div>
+<div class="row2">
+<div><h2>Contrats et ruptures par niveau</h2>
+<div class="leg"><span><i class="sw outline"></i>Contrats</span><span><i class="sw c1"></i>Dont rompus</span></div>
+<div class="chart" id="g-niveau"></div></div>
+<div><h2>Contrats par convention collective</h2>
+<div class="tw"><table><thead><tr><th>IDCC</th><th class="num">Contrats</th><th>Part</th></tr></thead><tbody id="t-idcc"></tbody></table></div></div>
+</div>
+<h2>Détail des ruptures</h2>
+<p class="sub">Durée entre le début du contrat et la rupture.</p>
+<div class="tw"><table><thead><tr><th>Entreprise</th><th>Formation</th><th>Début</th><th>Rupture</th><th class="num">Durée (mois)</th></tr></thead><tbody id="t-ruptures"></tbody></table></div>
+</section>
+
+<section id="fiche" hidden>
+<div class="head"><h2>Fiche contrat</h2><select id="sel-fiche" aria-label="Contrat"></select></div>
+<p class="sub">Toutes les informations YPAREO d'un contrat, sans ouvrir YPAREO.</p>
+<div class="card">
+<p class="l" data-f="statut"></p>
+<p class="v petit" data-f="entreprise"></p>
+<p class="s" data-f="formation"></p>
+</div>
+<div class="kpis espace">
+<div class="card"><p class="l">Total contrat</p><p class="v" data-f="total_contrat"></p></div>
+<div class="card"><p class="l">Échéancé</p><p class="v" data-f="total_echeances"></p></div>
+<div class="card"><p class="l">Facturé</p><p class="v" data-f="total_facture"></p></div>
+<div class="card"><p class="l">Échéances facturées</p><p class="v" data-f="echeances"></p></div>
+</div>
+<div class="bar large"><i id="fiche-bar"></i></div>
+<dl>
+<div><dt>Groupe</dt><dd data-f="groupe"></dd></div>
+<div><dt>Niveau</dt><dd data-f="niveau"></dd></div>
+<div><dt>Début de contrat</dt><dd data-f="debut"></dd></div>
+<div><dt>Fin de contrat</dt><dd data-f="fin"></dd></div>
+<div><dt>Résiliation</dt><dd data-f="rupture"></dd></div>
+<div><dt>Convention collective (IDCC)</dt><dd data-f="idcc"></dd></div>
+<div><dt>Partenaire financeur</dt><dd data-f="financeur"></dd></div>
+<div><dt>NPEC contrat</dt><dd data-f="npec"></dd></div>
+<div><dt>Dernière échéance facturée</dt><dd data-f="derniere_echeance"></dd></div>
+<div><dt>Prochaine échéance</dt><dd data-f="prochaine"></dd></div>
+<div><dt>Écart échéancé – contrat</dt><dd data-f="ecart"></dd></div>
+<div><dt>Reste à facturer</dt><dd data-f="reste"></dd></div>
+</dl>
+<h2>Points d'attention</h2>
+<ul id="fiche-pts"></ul>
+</section>
+
+<section id="echeances" hidden>
+<h2>Échéances et certificats</h2>
+<p class="sub">Contrats visibles sur la capture.</p>
+<div class="kpis">
+<div class="card"><p class="l">Échéances facturées</p><p class="v" data-kv="kc.pct_echeances" data-fmt="pct"></p><p class="s"><span data-kv="kc.ech_fact" data-fmt="int"></span> sur <span data-kv="kc.ech_total" data-fmt="int"></span></p></div>
+<div class="card"><p class="l">Échéances à venir</p><p class="v" data-kv="kc.a_venir_n" data-fmt="int"></p><p class="s" data-kv="kc.a_venir_mt" data-fmt="eur"></p></div>
+<div class="card"><p class="l">En retard de facturation</p><p class="v" data-kv="kc.retard_n" data-fmt="int"></p><p class="s" data-kv="kc.retard_mt" data-fmt="eur"></p></div>
+<div class="card"><p class="l">Certificats de solde éligibles</p><p class="v" data-kv="kc.certificats" data-fmt="int"></p></div>
+</div>
+<div class="row2">
+<div><h2>Contrats par taux de facturation</h2><div class="chart" id="g-tranches"></div></div>
+<div><h2>Prochaines échéances à facturer</h2>
+<div class="tw"><table><thead><tr><th>Entreprise</th><th>Échéance</th><th class="num">Montant</th><th>Statut</th></tr></thead><tbody id="t-prochaines"></tbody></table></div></div>
+</div>
+<h2>Certificats de réalisation de solde à générer ou télétransmettre</h2>
+<p class="sub">Toutes les échéances facturées et contrat terminé ou rompu. À confirmer dans YPAREO, Filtre Financier.</p>
+<div class="tw"><table><thead><tr><th>Entreprise</th><th>Financeur</th><th class="num">Facturé</th></tr></thead><tbody id="t-certifs"></tbody></table></div>
+</section>
+
+<section id="heures" hidden>
+<h2>Effectifs et heures</h2>
+<p class="note">Données d'exemple, inventées pour montrer la page. À remplacer par les extractions Effectif en date du, Heures apprenants et Heures formateurs (fichiers data/sample_*.csv).</p>
+<div class="kpis">
+<div class="card"><p class="l">Heures de vacation planifiées</p><p class="v" data-kv="hk.planifiees" data-fmt="h"></p></div>
+<div class="card"><p class="l">Réalisées (émargement)</p><p class="v" data-kv="hk.realisees" data-fmt="h"></p><p class="s"><span data-kv="hk.taux_realise" data-fmt="pct"></span> du planifié</p></div>
+<div class="card"><p class="l">Payées (ELAP)</p><p class="v" data-kv="hk.payees" data-fmt="h"></p><p class="s"><span data-kv="hk.non_payees" data-fmt="h"></span> réalisées non payées</p></div>
+<div class="card"><p class="l">Taux de présence, dernier mois</p><p class="v" data-kv="hk.presence" data-fmt="pct1"></p></div>
+</div>
+<div class="row2">
+<div><h2>Taux de présence des apprenants</h2><div class="chart" id="g-presence"></div></div>
+<div><h2>Heures de vacation par niveau</h2>
+<div class="leg"><span><i class="sw outline"></i>Planifiées</span><span><i class="sw c1"></i>Réalisées</span><span><i class="sw c2"></i>Payées</span></div>
+<div class="chart" id="g-vacations"></div></div>
+</div>
+</section>
+
+<section id="elap" hidden>
+<h2>ELAP, demandes de paiement</h2>
+<p class="sub">Module Dépenses, Demande de paiement.</p>
+<div class="kpis">
+<div class="card"><p class="l">Demandes de paiement</p><p class="v" data-kv="ek.total" data-fmt="int"></p></div>
+<div class="card"><p class="l">Payées</p><p class="v" data-kv="ek.payees" data-fmt="int"></p><p class="s"><span data-kv="ek.taux_paye" data-fmt="pct"></span> du total</p></div>
+<div class="card"><p class="l">Encore à traiter</p><p class="v" data-kv="ek.a_traiter" data-fmt="int"></p><p class="s">Sans DP, brouillon, validation, mise au paiement</p></div>
+</div>
+<h2>Circuit de la dépense</h2>
+<div class="tw"><table><thead><tr><th>Statut</th><th class="num">Nombre</th><th>Part</th></tr></thead><tbody id="t-dp"></tbody></table></div>
+<h2>Rapprochement YPAREO et ELAP</h2>
+<p class="note">À brancher : l'export ELAP Recettes (titres émis et encaissés) sera rapproché des factures OPCO de YPAREO, par n° de facture et par tiers.</p>
+</section>
+
+<section id="dictionnaire" hidden>
+<div class="head"><h2>Dictionnaire des informations YPAREO</h2><select id="sel-dico" aria-label="Thème"><option value="">Tous les thèmes</option></select></div>
+<p class="sub">Chaque champ, où le trouver dans YPAREO, ce qu'il signifie, le contrôle à faire et les pages qu'il alimente.</p>
+<div class="tw"><table><thead><tr><th>Thème</th><th>Champ</th><th>Où dans YPAREO</th><th>Définition</th><th>Contrôle</th><th>Pages</th></tr></thead><tbody id="t-dico"></tbody></table></div>
+</section>
+
+<details><summary>Définitions et règles de calcul</summary>
+<p>Taux facturé : total facturé divisé par total échéancé. Reste à facturer : total échéancé moins total facturé.</p>
+<p>Trop facturé : facturé supérieur au total contrat. Échéancier différent du contrat : écart de plus d'1 € entre total échéancé et total contrat, souvent après une rupture non recalée.</p>
+<p>Échéance en retard : prochaine échéance dont la date est passée et qui n'est pas facturée.</p>
+<p>Certificat de solde éligible : toutes les échéances facturées, et contrat terminé ou rompu.</p>
+<p>Rupture précoce : rupture moins de 3 mois après le début du contrat.</p>
+</details>
+</main>
+<div id="tip" class="tip" hidden></div>
+<script src="js/data.js"></script>
+<script src="js/calculs.js"></script>
+<script src="js/graphiques.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
